@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KOFA — Sites web & image de marque</title>
+<meta name="description" content="KOFA conçoit des sites web modernes et animés, en français et en anglais, et l'image de marque qui va avec.">
+<meta property="og:title" content="KOFA — Sites web & image de marque">
+<meta property="og:description" content="Des sites web modernes et animés, en français et en anglais, et l'image de marque qui va avec.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f2025'/%3E%3Cpath d='M11 9v14M21 9l-7 7 7 7' fill='none' stroke='%23ebf0f8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 1.2l2.06 4.38 4.74.6-3.48 3.3.9 4.72L8 11.9l-4.22 2.3.9-4.72L1.2 6.18l4.74-.6z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" fill="currentColor"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 16 16"><path d="M2.2 1.6l11 5.1-4.7 1.5-1.9 4.6z" fill="currentColor" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 16 16"><path d="M3.2 5.5h9.6l-.8 8H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.8 5.5V4.4a2.2 2.2 0 0 1 4.4 0v1.1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="k-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M11 9v14M21 9l-7 7 7 7" fill="none" stroke="#ebf0f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- Loader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-word"><span>K</span><span>O</span><span>F</span><span>A</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-meta"><span>Sites web &amp; image de marque</span><span class="loader-count">0</span></div>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="KOFA — retour en haut">
+      <svg class="brand-mark" aria-hidden="true"><use href="#k-mark"/></svg><span>KOFA</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <span class="nav-hover" aria-hidden="true"></span>
+      <a href="#services">Services</a>
+      <a href="#methode">Méthode</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-dark btn-sm magnetic nav-cta" href="#contact">
+      <span class="btn-label" data-text="Démarrer un projet"><span>Démarrer un projet</span></span>
+      <span class="btn-ic"><svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </div>
+  <div class="sheet" id="sheet" inert>
+    <nav aria-label="Navigation mobile">
+      <a href="#services">Services</a>
+      <a href="#methode">Méthode</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-dark" href="#contact"><span class="btn-label" data-text="Démarrer un projet"><span>Démarrer un projet</span></span><span class="btn-ic"><svg><use href="#i-arrow"/></svg></span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-field">
+      <div class="hero-blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+      <div class="hero-copy">
+        <p class="hero-badge"><span class="live-dot"></span>Ouvert aux nouveaux projets</p>
+        <h1 class="hero-title" data-split>Des sites web <span class="title-pill nosplit" aria-hidden="true"><i></i></span><br>qui ont du relief.</h1>
+        <p class="hero-sub">KOFA conçoit des sites web modernes et animés, en français comme en anglais, et l'image de marque qui va avec. Du premier croquis à la mise en ligne.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-dark magnetic" href="#contact">
+            <span class="btn-label" data-text="Démarrer un projet"><span>Démarrer un projet</span></span>
+            <span class="btn-ic"><svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="btn btn-ghost magnetic" href="#services"><span class="btn-label" data-text="Découvrir les services"><span>Découvrir les services</span></span></a>
+        </div>
+        <ul class="hero-facts"><li>Design sur-mesure</li><li>Sites en français et en anglais</li><li>Première maquette sans engagement</li></ul>
+      </div>
+
+      <div class="hero-stage-wrap" aria-hidden="true">
+        <div class="hero-stage">
+          <!-- Browser -->
+          <div class="layer l-browser"><div class="depth" data-depth="8">
+            <div class="browser">
+              <div class="br-bar"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-url"><svg><use href="#i-lock"/></svg>votre-site.com</span><span class="br-act"></span></div>
+              <div class="br-screen aur">
+                <div class="aur-nav"><b>Votre marque</b><span>Collections</span><span>Maison</span><span>Journal</span><em>Panier · 2</em></div>
+                <div class="aur-hero">
+                  <div class="aur-copy">
+                    <small>Nouvelle collection — Été</small>
+                    <strong>Lumière<br>naturelle.</strong>
+                    <p>Des parfums composés à la main, inspirés des matins d'été.</p>
+                    <span class="aur-btns"><i>Découvrir</i><u>Notre histoire</u></span>
+                  </div>
+                  <div class="aur-visual"><span class="orb"></span><span class="bottle"><i></i><em>N°7</em></span><span class="aur-tag">N°7 — Ambre solaire</span></div>
+                </div>
+                <div class="aur-row"><span></span><span></span><span></span></div>
+                <div class="mp mp-1"><svg><use href="#i-cursor"/></svg><span>Design</span></div>
+                <div class="mp mp-2"><svg><use href="#i-cursor"/></svg><span>Dev</span></div>
+              </div>
+            </div>
+          </div></div>
+
+          <!-- Phone -->
+          <div class="layer l-phone"><div class="depth" data-depth="22">
+            <div class="phone">
+              <div class="ph-screen">
+                <span class="ph-island"></span>
+                <div class="ph-status"><b>9:41</b><span class="ph-icons"><i></i><i></i><i></i></span></div>
+                <div class="ph-nav"><b>Votre marque</b><span class="ph-burger"><i></i><i></i></span></div>
+                <div class="ph-visual"><span class="orb"></span><span class="bottle"><i></i></span></div>
+                <strong class="ph-title">Lumière naturelle.</strong>
+                <span class="ph-text"></span><span class="ph-text short"></span>
+                <span class="ph-btn">Découvrir</span>
+                <div class="ph-tabs"><i class="on"></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div></div>
+
+          <!-- Score chip -->
+          <div class="layer l-score"><div class="depth" data-depth="34">
+            <div class="chip chip-score">
+              <div class="chip-head"><span>Objectifs qualité</span><em><span class="live-dot"></span>Live</em></div>
+              <div class="score-body">
+                <svg class="rings" viewBox="0 0 100 100">
+                  <circle class="trk" cx="50" cy="50" r="43"/><circle class="rg rg-g" cx="50" cy="50" r="43" pathLength="100"/>
+                  <circle class="trk" cx="50" cy="50" r="31"/><circle class="rg rg-b" cx="50" cy="50" r="31" pathLength="100"/>
+                  <circle class="trk" cx="50" cy="50" r="19"/><circle class="rg rg-l" cx="50" cy="50" r="19" pathLength="100"/>
+                </svg>
+                <ul class="score-legend">
+                  <li><i class="g"></i>Performance<b>100</b></li>
+                  <li><i class="b"></i>Accessibilité<b>98</b></li>
+                  <li><i class="l"></i>SEO<b>100</b></li>
+                </ul>
+              </div>
+            </div>
+          </div></div>
+
+          <!-- Conversion chip -->
+          <div class="layer l-conv"><div class="depth" data-depth="30">
+            <div class="chip chip-conv">
+              <span class="chip-k">Langues du site</span>
+              <div class="conv-v"><b>FR · EN</b><em>prêt pour l'international</em></div>
+              <svg class="spark" viewBox="0 0 160 44" preserveAspectRatio="none">
+                <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab94" stop-opacity=".55"/><stop offset="1" stop-color="#ffab94" stop-opacity="0"/></linearGradient></defs>
+                <path class="spark-area" d="M0 40 C3.3 39.7 13.3 39.0 20 38 C26.7 37.0 33.3 34.5 40 34 C46.7 33.5 53.3 36.2 60 35 C66.7 33.8 73.3 28.5 80 27 C86.7 25.5 93.3 27.8 100 26 C106.7 24.2 113.3 18.3 120 16 C126.7 13.7 133.3 14.0 140 12 C146.7 10.0 156.7 5.3 160 4 V44 H0Z" fill="url(#sg)"/>
+                <path class="spark-line" d="M0 40 C3.3 39.7 13.3 39.0 20 38 C26.7 37.0 33.3 34.5 40 34 C46.7 33.5 53.3 36.2 60 35 C66.7 33.8 73.3 28.5 80 27 C86.7 25.5 93.3 27.8 100 26 C106.7 24.2 113.3 18.3 120 16 C126.7 13.7 133.3 14.0 140 12 C146.7 10.0 156.7 5.3 160 4" pathLength="100"/>
+              </svg>
+            </div>
+          </div></div>
+
+          <!-- Palette chip -->
+          <div class="layer l-palette"><div class="depth" data-depth="16">
+            <div class="chip chip-palette">
+              <span class="chip-k">Design system</span>
+              <div class="swatches"><i style="--c:#1f2025"></i><i style="--c:#415eee"></i><i style="--c:#b9a6ff"></i><i style="--c:#ffab94"></i><i style="--c:#ebf0f8"></i></div>
+              <div class="type-row"><b>Aa</b><span>Inter Display<em>600 · −3&nbsp;%</em></span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT ============ -->
+  <section class="statement">
+    <h2 class="statement-text" data-fill>KOFA transforme les marques <span class="pill-img pi-1 nosplit" aria-hidden="true"><i></i></span> ambitieuses en expériences numériques <span class="pill-img pi-2 nosplit" aria-hidden="true"><i></i></span> qu'on n'oublie&nbsp;pas.</h2>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <header class="sec-head">
+      <span class="eyebrow" data-reveal>Services</span>
+      <h2 data-split>Tout ce qu'il faut<br>pour briller en ligne.</h2>
+      <p class="lead" data-reveal>Stratégie, design, code et motion&nbsp;: un seul interlocuteur, du premier croquis à la mise en ligne.</p>
+    </header>
+
+    <div class="bento">
+      <!-- UI/UX -->
+      <article class="card span-2" data-tilt>
+        <div class="card-copy">
+          <h3>Design UI/UX</h3>
+          <p>Interfaces limpides, parcours pensés pour convertir et design systems qui grandissent avec vous.</p>
+        </div>
+        <div class="viz viz-ui" aria-hidden="true">
+          <div class="ui-toolbar"><i></i><i></i><i></i><i></i><span>100%</span><b class="ui-tool-on"></b></div>
+          <div class="ui-frame ui-desk">
+            <span class="ui-label">Accueil — Desktop</span>
+            <b class="u-nav"></b><b class="u-h1"></b><b class="u-h2"></b><b class="u-p"></b><b class="u-btn"></b><b class="u-img"></b>
+            <span class="u-cards"><b></b><b></b><b></b></span>
+          </div>
+          <div class="ui-frame ui-mob">
+            <span class="ui-label">Mobile</span>
+            <b class="u-img"></b><b class="u-h1"></b><b class="u-p"></b><b class="u-btn"></b>
+          </div>
+          <div class="ui-sel"><i></i><i></i><i></i><i></i><span>Sélection</span></div>
+          <div class="mp mp-ui"><svg><use href="#i-cursor"/></svg><span>Vous</span></div>
+        </div>
+      </article>
+
+      <!-- Brand -->
+      <article class="card" data-tilt>
+        <div class="card-copy">
+          <h3>Identité de marque</h3>
+          <p>Logos, typographies et chartes qui donnent une voix singulière à votre marque.</p>
+        </div>
+        <div class="viz viz-brand" aria-hidden="true">
+          <svg class="cons" viewBox="0 0 200 160">
+            <g class="cons-grid">
+              <circle cx="100" cy="80" r="70" pathLength="1"/>
+              <circle cx="100" cy="80" r="46" pathLength="1"/>
+              <path d="M10 80H190" pathLength="1"/><path d="M100 4V156" pathLength="1"/><path d="M42 22L158 138" pathLength="1"/><path d="M158 22L42 138" pathLength="1"/>
+            </g>
+            <rect class="cons-bg" x="58" y="38" width="84" height="84" rx="24"/>
+            <path class="cons-k" d="M86 60v40" pathLength="1"/><path class="cons-k k2" d="M114 60l-20 20 20 20" pathLength="1"/>
+          </svg>
+          <div class="sw-row"><span style="--c:#1f2025">#1F2025</span><span style="--c:#415eee">#415EEE</span><span style="--c:#b9a6ff">#B9A6FF</span><span style="--c:#ffab94">#FFAB94</span></div>
+        </div>
+      </article>
+
+      <!-- Dev -->
+      <article class="card" data-tilt>
+        <div class="card-copy">
+          <h3>Développement</h3>
+          <p>Un code sur-mesure, rapide et accessible, optimisé jusqu'au dernier octet.</p>
+        </div>
+        <div class="viz viz-code" aria-hidden="true">
+          <div class="code-win">
+            <div class="code-bar"><i></i><i></i><i></i><span>site.config.ts</span></div>
+            <div class="code">
+              <span class="ln"><em>1</em><span class="lt"><span class="k">import</span> { kofa } <span class="k">from</span> <span class="s">'@kofa/studio'</span></span></span>
+              <span class="ln"><em>2</em><span class="lt"> </span></span>
+              <span class="ln"><em>3</em><span class="lt"><span class="k">export default</span> <span class="f">kofa</span>({</span></span>
+              <span class="ln"><em>4</em><span class="lt">  design: <span class="s">'ultra-premium'</span>,</span></span>
+              <span class="ln"><em>5</em><span class="lt">  performance: <span class="n">100</span>,</span></span>
+              <span class="ln"><em>6</em><span class="lt">  motion: <span class="n">true</span>,</span></span>
+              <span class="ln"><em>7</em><span class="lt">})<b class="caret"></b></span></span>
+            </div>
+          </div>
+          <div class="code-score"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="cs-trk"/><circle cx="20" cy="20" r="16" class="cs-rg" pathLength="100"/></svg><b>100</b></div>
+        </div>
+      </article>
+
+      <!-- Motion -->
+      <article class="card" data-tilt>
+        <div class="card-copy">
+          <h3>Motion design</h3>
+          <p>Des animations fluides et intentionnelles qui guident le regard et racontent votre histoire.</p>
+        </div>
+        <div class="viz viz-motion" aria-hidden="true">
+          <svg class="curve" viewBox="0 0 200 130">
+            <path class="cv-axis" d="M20 115H184M20 115V10"/>
+            <path class="cv-handle" d="M20 115L55 15M180 15L78 15"/>
+            <circle class="cv-h" cx="55" cy="15" r="4.5"/><circle class="cv-h" cx="78" cy="15" r="4.5"/>
+            <path class="cv-path" id="cv-path" d="M20 115C55 15 78 15 180 15"/>
+            <circle class="cv-dot" r="6">
+              <animateMotion dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" keyPoints="0;1"><mpath href="#cv-path"/></animateMotion>
+            </circle>
+          </svg>
+          <div class="ease-track"><span class="ease-ball"></span></div>
+          <span class="ease-label">cubic-bezier(.22, 1, .36, 1)</span>
+        </div>
+      </article>
+
+      <!-- E-commerce -->
+      <article class="card" data-tilt>
+        <div class="card-copy">
+          <h3>E-commerce</h3>
+          <p>Des boutiques désirables, pensées pour transformer chaque visite en achat.</p>
+        </div>
+        <div class="viz viz-shop" aria-hidden="true">
+          <div class="shop-card">
+            <div class="shop-img"><span class="orb"></span><span class="shop-badge">Nouveau</span></div>
+            <div class="shop-info"><b>Sérum Lumière</b><span>64,00 €</span></div>
+            <span class="shop-add">Ajouter au panier</span>
+          </div>
+          <div class="shop-cart"><svg><use href="#i-bag"/></svg><i class="shop-count"><span>2</span><span>3</span></i></div>
+          <div class="shop-toast"><svg><use href="#i-check"/></svg>Ajouté au panier</div>
+        </div>
+      </article>
+
+      <!-- SEO wide -->
+      <article class="card card-wide span-3" data-tilt>
+        <div class="card-copy">
+          <h3>SEO &amp; performance</h3>
+          <p>Des sites qui chargent vite et que les moteurs de recherche comprennent. Chaque page est mesurée et optimisée avant la mise en ligne.</p>
+          <p class="vitals-note">Objectifs visés pour chaque site</p>
+          <ul class="vitals">
+            <li><i></i>LCP <b>0,8&nbsp;s</b></li>
+            <li><i></i>CLS <b>0,00</b></li>
+            <li><i></i>INP <b>48&nbsp;ms</b></li>
+          </ul>
+        </div>
+        <div class="viz viz-seo" aria-hidden="true">
+          <div class="seo-head"><span>Exemple de suivi du trafic</span><b>Avant / après</b></div>
+          <div class="seo-plot">
+            <svg class="seo-chart" viewBox="0 0 600 200" preserveAspectRatio="none">
+              <defs><linearGradient id="seo-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#415eee" stop-opacity=".22"/><stop offset="1" stop-color="#415eee" stop-opacity="0"/></linearGradient></defs>
+              <path class="seo-gridl" d="M0 40H600M0 90H600M0 140H600M0 190H600"/>
+              <path class="seo-area" d="M0 182 C10.0 181.3 40.0 177.7 60 178 C80.0 178.3 100.0 184.7 120 184 C140.0 183.3 160.0 176.3 180 174 C200.0 171.7 220.0 174.0 240 170 C260.0 166.0 280.0 157.7 300 150 C320.0 142.3 340.0 132.7 360 124 C380.0 115.3 400.0 106.7 420 98 C440.0 89.3 460.0 80.0 480 72 C500.0 64.0 520.0 57.7 540 50 C560.0 42.3 590.0 30.0 600 26 V200 H0Z" fill="url(#seo-g)"/>
+              <path class="seo-line" d="M0 182 C10.0 181.3 40.0 177.7 60 178 C80.0 178.3 100.0 184.7 120 184 C140.0 183.3 160.0 176.3 180 174 C200.0 171.7 220.0 174.0 240 170 C260.0 166.0 280.0 157.7 300 150 C320.0 142.3 340.0 132.7 360 124 C380.0 115.3 400.0 106.7 420 98 C440.0 89.3 460.0 80.0 480 72 C500.0 64.0 520.0 57.7 540 50 C560.0 42.3 590.0 30.0 600 26" pathLength="1"/>
+              <path class="seo-launch" d="M240 0V200"/>
+            </svg>
+            <span class="seo-flag">Mise en ligne</span>
+            <span class="seo-end"></span>
+          </div>
+          <div class="seo-x"><span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Juin</span><span>Juil</span><span>Août</span><span>Sept</span><span>Oct</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS (stack) ============ -->
+  <section class="process" id="methode">
+    <header class="sec-head">
+      <span class="eyebrow" data-reveal>Méthode</span>
+      <h2 data-split>De l'idée au lancement,<br>en quatre temps.</h2>
+      <p class="lead" data-reveal>Un process clair, des points d'étape réguliers et zéro surprise.</p>
+    </header>
+
+    <div class="stack">
+      <article class="step st-1">
+        <div class="step-shade"></div>
+        <div class="step-copy">
+          <span class="step-n">01</span>
+          <h3>Découverte</h3>
+          <p>Échange, audit de l'existant et stratégie&nbsp;: comprendre votre marque, vos clients et vos objectifs avant de dessiner le moindre pixel.</p>
+          <ul class="pills"><li>Brief stratégique</li><li>Arborescence</li><li>Moodboard</li></ul>
+        </div>
+        <div class="step-viz sv-disc" aria-hidden="true">
+          <svg viewBox="0 0 400 300" class="disc-lines" preserveAspectRatio="none"><path d="M200 150L84 70M200 150L320 64M200 150L70 214M200 150L330 226M200 150L200 262"/></svg>
+          <span class="disc-core">Votre marque</span>
+          <span class="disc-c dc-1">Objectifs</span><span class="disc-c dc-2">Audience</span><span class="disc-c dc-3">Concurrence</span><span class="disc-c dc-4">Ton de voix</span><span class="disc-c dc-5">KPIs</span>
+        </div>
+      </article>
+
+      <article class="step st-2 dark">
+        <div class="step-shade"></div>
+        <div class="step-copy">
+          <span class="step-n">02</span>
+          <h3>Design</h3>
+          <p>Direction artistique, maquettes haute fidélité et prototypes animés, itérés avec vous jusqu'au coup de cœur.</p>
+          <ul class="pills"><li>Design system</li><li>Maquettes desktop &amp; mobile</li><li>Prototype</li></ul>
+        </div>
+        <div class="step-viz sv-design" aria-hidden="true">
+          <div class="wf">
+            <b class="wf-nav"></b><b class="wf-h"></b><b class="wf-h2"></b><b class="wf-btn"></b><b class="wf-img"></b>
+            <span class="wf-cards"><b></b><b></b><b></b></span>
+          </div>
+          <span class="wf-tag">Wireframe → UI</span>
+        </div>
+      </article>
+
+      <article class="step st-3">
+        <div class="step-shade"></div>
+        <div class="step-copy">
+          <span class="step-n">03</span>
+          <h3>Développement</h3>
+          <p>Un code sur-mesure, des animations fluides, des contenus faciles à mettre à jour et un référencement soigné dès le premier jour.</p>
+          <ul class="pills"><li>Site responsive</li><li>Contenus modifiables</li><li>Tests &amp; optimisation</li></ul>
+        </div>
+        <div class="step-viz sv-dev" aria-hidden="true">
+          <div class="term">
+            <div class="code-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+            <p><em>$</em> kofa build --prod</p>
+            <p class="ok"><svg><use href="#i-check"/></svg>Compilé en 0,8&nbsp;s</p>
+            <p class="ok"><svg><use href="#i-check"/></svg>48 pages générées</p>
+            <p class="ok"><svg><use href="#i-check"/></svg>Score performance&nbsp;: 100</p>
+            <div class="term-bar"><span></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step st-4">
+        <div class="step-shade"></div>
+        <div class="step-copy">
+          <span class="step-n">04</span>
+          <h3>Lancement</h3>
+          <p>Mise en ligne, prise en main et suivi&nbsp;: mesurer, ajuster et faire évoluer votre site dans la durée.</p>
+          <ul class="pills"><li>Mise en ligne</li><li>Formation</li><li>Maintenance</li></ul>
+        </div>
+        <div class="step-viz sv-launch" aria-hidden="true">
+          <span class="ln-badge"><span class="live-dot"></span>En ligne</span>
+          <svg viewBox="0 0 300 160" class="ln-chart" preserveAspectRatio="none"><path d="M0 150 C40 146 70 140 100 128 S160 100 190 80 S250 30 300 12" pathLength="1"/></svg>
+          <span class="ln-chip">Suivi des <b>visites</b></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="contact-field">
+      <div class="contact-orbs" aria-hidden="true"><span class="orb co-1"></span><span class="orb co-2"></span></div>
+      <div class="contact-copy">
+        <span class="eyebrow" data-reveal>Contact</span>
+        <h2 data-split>Votre prochain site<br>mérite du relief.</h2>
+        <p class="lead" data-reveal>Parlez-moi de votre projet&nbsp;: je vous prépare une première maquette de votre page d'accueil, sans engagement.</p>
+        <button class="mail-copy magnetic" type="button" data-copy="thiawkouthieye@gmail.com" data-reveal>
+          <span class="mc-mail">thiawkouthieye@gmail.com</span>
+          <span class="mc-act"><span class="mc-a">Copier</span><span class="mc-b">Copié&nbsp;✓</span></span>
+        </button>
+        <dl class="contact-id" data-reveal>
+          <div><dt>Structure</dt><dd>KOFA — sites web &amp; image de marque</dd></div>
+          <div><dt>Contact</dt><dd>Kouthieye Thiaw</dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:thiawkouthieye@gmail.com">thiawkouthieye@gmail.com</a></dd></div>
+        </dl>
+      </div>
+
+      <form class="brief" novalidate data-reveal>
+        <div class="brief-inner">
+          <fieldset>
+            <legend>Vous avez besoin de…</legend>
+            <div class="chips">
+              <label class="chip-opt"><input type="checkbox" name="besoin" value="Site vitrine"><span>Site vitrine</span></label>
+              <label class="chip-opt"><input type="checkbox" name="besoin" value="Refonte de site"><span>Refonte</span></label>
+              <label class="chip-opt"><input type="checkbox" name="besoin" value="Boutique en ligne"><span>Boutique en ligne</span></label>
+              <label class="chip-opt"><input type="checkbox" name="besoin" value="Identité visuelle"><span>Identité visuelle</span></label>
+              <label class="chip-opt"><input type="checkbox" name="besoin" value="Animations"><span>Animations</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Langue du site</legend>
+            <div class="chips">
+              <label class="chip-opt"><input type="radio" name="langue" value="Français"><span>Français</span></label>
+              <label class="chip-opt"><input type="radio" name="langue" value="Anglais"><span>Anglais</span></label>
+              <label class="chip-opt"><input type="radio" name="langue" value="Français et anglais"><span>Les deux</span></label>
+            </div>
+          </fieldset>
+          <div class="fields">
+            <label class="field"><input type="text" name="nom" placeholder=" " autocomplete="name" required><span>Votre nom</span></label>
+            <label class="field"><input type="text" name="societe" placeholder=" " autocomplete="organization"><span>Votre entreprise</span></label>
+            <label class="field field-full"><textarea name="message" rows="3" placeholder=" "></textarea><span>Parlez-moi de votre projet</span></label>
+          </div>
+          <button class="btn btn-dark btn-lg magnetic" type="submit">
+            <span class="btn-label" data-text="Envoyer par e-mail"><span>Envoyer par e-mail</span></span>
+            <span class="btn-ic"><svg><use href="#i-arrow"/></svg></span>
+          </button>
+          <p class="form-note" role="status"></p>
+        </div>
+        <div class="brief-done" aria-hidden="true">
+          <span class="done-ic"><svg><use href="#i-check"/></svg></span>
+          <strong>C'est prêt&nbsp;!</strong>
+          <p>Votre messagerie s'ouvre avec votre demande&nbsp;: il ne reste qu'à l'envoyer. Rien ne s'ouvre&nbsp;? Écrivez à thiawkouthieye@gmail.com.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#k-mark"/></svg><span>KOFA</span></a>
+      <p>Sites web modernes et animés, en français et en anglais, et l'image de marque qui va avec.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="fcol">
+        <h4>Navigation</h4>
+        <a href="#services">Services</a><a href="#methode">Méthode</a><a href="#contact">Contact</a>
+      </div>
+      <div class="fcol">
+        <h4>Contact</h4>
+        <a href="mailto:thiawkouthieye@gmail.com">thiawkouthieye@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-giant" aria-hidden="true"><span>K</span><span>O</span><span>F</span><span>A</span></div>
+  <div class="footer-bottom">
+    <span>© <span class="year">2026</span> KOFA — Kouthieye Thiaw</span>
+    <a class="to-top" href="#top">Retour en haut <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
