@@ -16,11 +16,29 @@
   const hasGSAP = !!(window.gsap && window.ScrollTrigger);
   const motion = hasGSAP && !reduce;
 
-  // the intro plays at the top of the page: start there on reload
-  if (motion && !location.hash && 'scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-  }
+  // textes écrits par le script : ils suivent la langue de la page
+  const en = doc.lang === 'en';
+  const T = en ? {
+    open: 'Open menu', close: 'Close menu', name: 'Please enter your name.',
+    todo: 'to be defined', hello: 'Hello,', iam: 'My name is', need: 'I need', lang: 'Site language',
+    bye: 'Best regards,', subject: 'Website project',
+    play: 'Play', pause: 'Pause', again: 'Replay', sound: 'Watch with sound', mute: 'Mute', unmute: 'Unmute', of: 'of',
+  } : {
+    open: 'Ouvrir le menu', close: 'Fermer le menu', name: 'Merci d’indiquer votre nom.',
+    todo: 'à préciser', hello: 'Bonjour,', iam: 'Je m’appelle', need: 'Besoin', lang: 'Langue du site',
+    bye: 'Bien cordialement,', subject: 'Projet de site web',
+    play: 'Lecture', pause: 'Pause', again: 'Revoir', sound: 'Voir avec le son', mute: 'Couper le son', unmute: 'Remettre le son', of: 'sur',
+  };
+
+  // changement de langue : on revient au même endroit de la page
+  const KEEP = 'kofa-position';
+  let keep = null;
+  try { keep = sessionStorage.getItem(KEEP); sessionStorage.removeItem(KEEP); } catch (err) { /* stockage bloqué */ }
+  $$('.lang').forEach(a => a.addEventListener('click', () => {
+    const max = doc.scrollHeight - window.innerHeight;
+    try { sessionStorage.setItem(KEEP, String(max > 0 ? window.scrollY / max : 0)); } catch (err) { /* idem */ }
+    $$('span', a).forEach(s => s.classList.toggle('on'));
+  }));
 
   if (hasGSAP) {
     gsap.registerPlugin(ScrollTrigger);
@@ -82,7 +100,7 @@
     if (!nav.classList.contains('menu-open')) return;
     nav.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    menuBtn.setAttribute('aria-label', T.open);
     sheet.inert = true;
     if (lenis) lenis.start();
   }
@@ -90,7 +108,7 @@
     nav.classList.add('menu-open');
     nav.classList.remove('is-hidden');
     menuBtn.setAttribute('aria-expanded', 'true');
-    menuBtn.setAttribute('aria-label', 'Fermer le menu');
+    menuBtn.setAttribute('aria-label', T.close);
     sheet.inert = false;
     if (lenis) lenis.stop();
   }
@@ -160,66 +178,17 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Loader + hero intro ---------- */
+  /* ---------- Hero: l'entrée est en CSS, le script n'allume que les jauges ---------- */
   const hero = $('.hero');
-  const heroTitle = $('.hero-title');
-  const loader = $('.loader');
-
-  function heroIntro() {
-    if (!motion) { hero.classList.add('is-live'); return; }
-    if (lenis) lenis.start();
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.to(wordsOnly(heroTitle), { yPercent: 0, duration: 1.4, stagger: 0.07 }, 0)
-      .to('.title-pill', { scale: 1, duration: 1.4, ease: 'elastic.out(1, .55)' }, 0.4)
-      .to('.hero-badge', { opacity: 1, y: 0, duration: 1 }, 0.1)
-      .to(['.hero-sub', '.hero-ctas', '.hero-facts'], { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.35)
-      .to('.l-browser', { opacity: 1, yPercent: 0, duration: 1.8 }, 0.45)
-      .to('.l-phone', { opacity: 1, yPercent: 0, duration: 1.8 }, 0.6)
-      .to(['.l-score', '.l-conv', '.l-palette'], { opacity: 1, yPercent: 0, scale: 1, duration: 1.4, stagger: 0.12 }, 0.85)
-      .add(() => hero.classList.add('is-live'), 1);
-  }
-
-  if (motion) {
-    // initial hidden state while the loader covers the page
-    gsap.set(wordsOnly(heroTitle), { yPercent: 115 });
-    gsap.set('.title-pill', { scale: 0 });
-    gsap.set(['.hero-badge', '.hero-sub', '.hero-ctas', '.hero-facts'], { opacity: 0, y: 24 });
-    gsap.set(['.l-browser', '.l-phone'], { opacity: 0, yPercent: 16 });
-    gsap.set(['.l-score', '.l-conv', '.l-palette'], { opacity: 0, yPercent: 40, scale: 0.9 });
-  }
-
-  if (motion && loader) {
-    loader.style.animation = 'none';
-    if (lenis) lenis.stop();
-    const count = $('.loader-count');
-    const bar = $('.loader-bar i');
-    const state = { v: 0 };
-    gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .from('.loader-word span', { yPercent: 110, duration: 1, stagger: 0.06 })
-      .from('.loader-meta', { opacity: 0, y: 8, duration: 0.8 }, 0.2)
-      .to(state, {
-        v: 100, duration: 1.1, ease: 'power2.inOut',
-        onUpdate() {
-          count.textContent = Math.round(state.v);
-          bar.style.transform = `scaleX(${state.v / 100})`;
-        },
-      }, 0.1)
-      .to('.loader-word span', { yPercent: -110, duration: 0.7, stagger: 0.04, ease: 'expo.in' }, '+=0.05')
-      .to('.loader-meta, .loader-bar', { opacity: 0, duration: 0.4 }, '<')
-      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=0.2')
-      .add(heroIntro, '-=0.5')
-      .set(loader, { display: 'none' });
-  } else {
-    if (loader) loader.remove();
-    heroIntro();
-  }
+  const heroField = $('.hero-field');
+  hero.classList.add('is-live');
 
   /* ---------- Hero: scroll + pointer parallax ---------- */
   if (motion) {
-    gsap.set('.hero-stage', { rotateX: 18 });
     gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } })
-      .to('.hero-stage', { rotateX: 0, scale: 1.05, y: -20, ease: 'none' }, 0)
-      .to('.hero-copy', { y: -90, opacity: 0, ease: 'none' }, 0)
+      .fromTo('.hero-stage', { rotateX: 24, scale: 1, y: 0 }, { rotateX: 0, scale: 1.05, y: -20, ease: 'none' }, 0)
+      .to('.hero-copy', { y: -90, ease: 'none' }, 0)
+      .to('.hero-copy', { opacity: 0, ease: 'none', duration: 0.3 }, 0.2)
       .to('.l-phone', { y: -90, ease: 'none' }, 0)
       .to('.l-score', { y: -150, ease: 'none' }, 0)
       .to('.l-conv', { y: -70, ease: 'none' }, 0)
@@ -227,13 +196,15 @@
       .to('.hero-blobs', { y: 140, ease: 'none' }, 0);
   }
 
-  const heroField = $('.hero-field');
   if (finePointer) {
     const depths = motion ? $$('.hero .depth').map(el => ({
       d: +el.dataset.depth,
       x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3' }),
       y: gsap.quickTo(el, 'y', { duration: 1, ease: 'power3' }),
     })) : [];
+    // toute la maquette pivote un peu vers le pointeur : les pièces étant à des profondeurs différentes, le relief se voit
+    const tiltX = motion && gsap.quickTo('.hero-tilt', 'rotateX', { duration: 1.2, ease: 'power3' });
+    const tiltY = motion && gsap.quickTo('.hero-tilt', 'rotateY', { duration: 1.2, ease: 'power3' });
     heroField.addEventListener('pointermove', e => {
       const r = heroField.getBoundingClientRect();
       const px = e.clientX - r.left;
@@ -243,14 +214,17 @@
       const nx = px / r.width - 0.5;
       const ny = py / r.height - 0.5;
       depths.forEach(o => { o.x(-nx * o.d); o.y(-ny * o.d * 0.6); });
+      if (motion) { tiltY(nx * 12); tiltX(-ny * 7); }
     });
-    heroField.addEventListener('pointerleave', () => depths.forEach(o => { o.x(0); o.y(0); }));
+    heroField.addEventListener('pointerleave', () => {
+      depths.forEach(o => { o.x(0); o.y(0); });
+      if (motion) { tiltY(0); tiltX(0); }
+    });
   }
 
   /* ---------- Generic reveals ---------- */
   if (motion) {
     $$('[data-split]').forEach(el => {
-      if (el === heroTitle) return;
       gsap.from(wordsOnly(el), {
         yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: 0.06,
         scrollTrigger: { trigger: el, start: 'top 86%', once: true },
@@ -365,7 +339,7 @@
     follow();
     document.addEventListener('pointerover', e => {
       const lab = e.target.closest('[data-cursor]');
-      const link = e.target.closest('a, button, label, .lg, .tile');
+      const link = e.target.closest('a, button, label');
       if (lab) {
         label.textContent = lab.dataset.cursor;
         cursor.className = 'cursor is-label';
@@ -375,6 +349,125 @@
         cursor.className = 'cursor';
       }
     });
+  }
+
+  /* ---------- Film : part seul et muet quand on arrive dessus, s'arrête quand on le quitte ---------- */
+  const film = $('.film');
+  if (film) {
+    const video = $('.film-video', film);
+    const frame = $('.film-frame', film);
+    const playBtn = $('.film-play', film);
+    const seek = $('.film-seek', film);
+    const time = $('.film-time', film);
+    const soundBtn = $('.film-sound', film);
+    const auto = !reduce && !(navigator.connection && navigator.connection.saveData);
+    let started = false;                                 // la lecture a commencé au moins une fois
+    let heard = false;                                   // le visiteur a demandé le son
+    let away = false;                                    // en pause parce qu'il est sorti de l'écran
+    const total = () => video.duration || 38;
+    const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const isFull = () => document.fullscreenElement === video;
+
+    const paint = () => {
+      const t = video.currentTime;
+      seek.value = t;
+      seek.style.setProperty('--at', `${(t / total()) * 100}%`);
+      seek.setAttribute('aria-valuetext', `${clock(t)} ${T.of} ${clock(total())}`);
+      time.textContent = `${clock(t)} / ${clock(total())}`;
+    };
+    const state = () => {
+      const on = !video.paused && !video.ended;
+      film.classList.toggle('is-playing', on);
+      film.classList.toggle('has-sound', heard && !video.muted);
+      playBtn.setAttribute('aria-label', on ? T.pause : video.ended ? T.again : T.play);
+      $('span', soundBtn).textContent = !heard ? T.sound : video.muted ? T.unmute : T.mute;
+      frame.dataset.cursor = !heard ? (en ? 'Sound' : 'Son') : on ? T.pause : video.ended ? T.again : T.play;
+      const label = $('.cursor.is-label .cursor-label');
+      if (label && frame.matches(':hover')) label.textContent = frame.dataset.cursor;
+    };
+    const play = () => { away = false; return video.play().catch(() => { /* refusé par le navigateur : l'affiche et le bouton restent */ }); };
+    const withSound = () => {                            // la musique est calée sur l'image : on reprend du début
+      heard = true;
+      video.muted = false;
+      video.currentTime = 0;
+      state();
+      play();
+    };
+    const toggle = () => { if (video.paused || video.ended) play(); else { away = false; video.pause(); } };
+
+    video.controls = false;
+    video.muted = true;
+    film.classList.add('is-ready');
+    state();
+
+    $('.film-start', film).addEventListener('click', e => { e.stopPropagation(); withSound(); playBtn.focus({ preventScroll: true }); });
+    frame.addEventListener('click', () => { if (isFull()) return; if (heard) toggle(); else withSound(); });
+    playBtn.addEventListener('click', toggle);
+    soundBtn.addEventListener('click', () => { if (!heard) { withSound(); return; } video.muted = !video.muted; });
+    seek.addEventListener('input', () => { video.currentTime = +seek.value; paint(); });
+    $('.film-full', film).addEventListener('click', () => {
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();   // iPhone
+    });
+    document.addEventListener('fullscreenchange', () => { video.controls = isFull(); });
+
+    video.addEventListener('playing', () => { started = true; film.classList.add('is-started'); });
+    ['play', 'pause', 'ended', 'volumechange'].forEach(n => video.addEventListener(n, state));
+    ['timeupdate', 'durationchange', 'seeked'].forEach(n => video.addEventListener(n, paint));
+
+    if (auto) {
+      const near = new IntersectionObserver(es => {      // rien n'est téléchargé avant d'approcher
+        if (!es.some(e => e.isIntersecting)) return;
+        near.disconnect();
+        if (!started) video.preload = 'auto';
+      }, { rootMargin: '60% 0px' });
+      near.observe(film);
+    }
+    new IntersectionObserver(es => {
+      const r = es[es.length - 1].intersectionRatio;
+      if (isFull()) return;
+      if (r >= 0.5 && (away || (auto && !started))) play();
+      else if (r < 0.2 && !video.paused) { away = true; video.pause(); }
+    }, { threshold: [0, 0.2, 0.5] }).observe($('.film-box', film));
+
+    if (motion) {                                        // le cadre se redresse en arrivant, comme la maquette du haut
+      gsap.fromTo(frame, { rotateX: 20, scale: 0.9 }, {
+        rotateX: 0, scale: 1, ease: 'none',
+        scrollTrigger: { trigger: film, start: 'top bottom', end: 'top 25%', scrub: true },
+      });
+    }
+  }
+
+  /* ---------- Relief : la page s'ouvre en couches au défilement ---------- */
+  const relief = $('.relief');
+  if (motion && relief) {
+    const stage = $('.rl-stage', relief);
+    const items = $$('.rl-item', relief);
+    const layers = $$('.rl-layer', relief);
+    relief.classList.add('is-scrolly');                  // sans script ou sans animation : vue éclatée fixe
+    let current = -2;
+    const show = n => {
+      if (n === current) return;
+      current = n;
+      relief.classList.toggle('has-active', n >= 0);
+      items.forEach((el, i) => el.classList.toggle('is-on', i === n));
+      layers.forEach((el, i) => el.classList.toggle('is-on', i === n));
+    };
+    show(-1);
+    new IntersectionObserver(es => es.forEach(e => relief.classList.toggle('is-near', e.isIntersecting))).observe(relief);
+    gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      scrollTrigger: {
+        trigger: relief, start: 'top top', end: 'bottom bottom', scrub: 0.8,
+        onUpdate: self => {
+          const p = (self.progress - 0.2) / 0.64;         // 20 % : elle s'ouvre ; 84 % : elle se referme
+          show(p < 0 || p >= 1 ? -1 : Math.floor(p * items.length));
+        },
+      },
+    })
+      .fromTo(stage, { '--k': 0 }, { '--k': 1, duration: 24 }, 2)
+      .to(stage, { '--k': 0, duration: 16 }, 83)
+      .to({}, { duration: 1 }, 99);
   }
 
   /* ---------- Process: stacked cards recede as the next one arrives ---------- */
@@ -431,27 +524,27 @@
       const fullName = name.value.trim();
       name.closest('.field').classList.toggle('invalid', !fullName);
       if (!fullName) {
-        note.textContent = 'Merci d\'indiquer votre nom.';
+        note.textContent = T.name;
         name.focus();
         return;
       }
       note.textContent = '';
-      const needs = $$('input[name="besoin"]:checked', form).map(i => i.value).join(', ') || 'à préciser';
-      const lang = (form.querySelector('input[name="langue"]:checked') || {}).value || 'à préciser';
+      const needs = $$('input[name="besoin"]:checked', form).map(i => i.value).join(', ') || T.todo;
+      const lang = (form.querySelector('input[name="langue"]:checked') || {}).value || T.todo;
       const company = form.elements.societe.value.trim();
       const body = [
-        'Bonjour,',
+        T.hello,
         '',
-        `Je m'appelle ${fullName}${company ? ` (${company})` : ''}.`,
-        `Besoin : ${needs}`,
-        `Langue du site : ${lang}`,
+        `${T.iam} ${fullName}${company ? ` (${company})` : ''}.`,
+        `${T.need}${en ? '' : ' '}: ${needs}`,
+        `${T.lang}${en ? '' : ' '}: ${lang}`,
         '',
         form.elements.message.value.trim(),
         '',
-        'Bien cordialement,',
+        T.bye,
         fullName,
       ].join('\n');
-      const subject = `Projet de site web${company ? ` — ${company}` : ''}`;
+      const subject = `${T.subject}${company ? ` — ${company}` : ''}`;
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       form.classList.add('sent');
       $('.brief-inner', form).inert = true;
@@ -464,6 +557,11 @@
   if (hasGSAP) {
     ScrollTrigger.sort();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-    window.addEventListener('load', () => ScrollTrigger.refresh());
+    window.addEventListener('load', () => {
+      ScrollTrigger.refresh();
+      if (keep === null) return;
+      const y = parseFloat(keep) * (doc.scrollHeight - window.innerHeight);
+      if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+    });
   }
 })();

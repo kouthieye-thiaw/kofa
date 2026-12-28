@@ -1,0 +1,110 @@
+/* Film KOFA. Aucune animation CSS : tout est posé par film.js à partir de l'instant t. */
+@font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 400 600; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+body { font-family: Inter, sans-serif; font-optical-sizing: auto; font-weight: 600; color: #222326; -webkit-font-smoothing: antialiased; }
+#film { position: absolute; inset: 0; overflow: hidden; }
+.sc { position: absolute; inset: 0; overflow: hidden; }
+.p3 { transform-style: preserve-3d; }
+.ciel { position: absolute; inset: 0; background: linear-gradient(180deg, #c3dbff 0%, #e4eeff 48%, #fff3e4 100%); }
+.nuit { position: absolute; inset: 0; background: radial-gradient(1100px 760px at 62% 56%, #3a4884 0%, #272b43 48%, #1b1c22 100%); }
+.halo { position: absolute; border-radius: 50%; }
+
+/* texte en volume : une pile de copies, la dernière est la face */
+.mot { position: relative; display: inline-block; transform-style: preserve-3d; white-space: pre; }
+.mot > i { position: absolute; left: 0; top: 0; font-style: normal; }
+.mot > b { visibility: hidden; font-weight: inherit; }
+
+/* A : le titre */
+#a-sol { position: absolute; left: 50%; top: 50%; width: 5200px; height: 5200px; margin: -2600px 0 0 -2600px; background: radial-gradient(circle, rgba(65,94,238,.34) 2.4px, transparent 3px) 0 0 / 56px 56px; -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 85%); }
+#a-plan { position: absolute; left: 50%; top: 50%; width: 1700px; height: 480px; margin: -240px 0 0 -850px; font-size: 208px; line-height: 240px; letter-spacing: -.042em; text-align: center; }
+#a-plan .ligne { position: absolute; left: 0; right: 0; height: 240px; white-space: nowrap; }
+#a-plan .l1 { top: 0; } #a-plan .l2 { top: 240px; }
+#a-pil { position: relative; display: inline-block; width: 306px; height: 160px; vertical-align: -26px; margin-left: 46px; transform-style: preserve-3d; }
+#a-pil > i { position: absolute; inset: 0; border-radius: 99px; }
+.ombre { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(24,28,58,.62), rgba(24,28,58,0)); }
+
+/* B : la page en couches (mêmes mesures que le site) */
+#b-page { position: absolute; left: 50%; top: 50%; width: 1240px; height: 794px; margin: -397px 0 0 -620px; font-size: 12.4px; font-weight: 400; }
+.pl { position: absolute; inset: 0; border-radius: 2em; }
+.pl > .v { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, rgba(255,255,255,.24), rgba(255,255,255,.07) 60%, rgba(255,255,255,.17)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
+.pl > .n { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .3em #fff, 0 0 7em rgba(142,162,255,.75); }
+.pl > .c { position: absolute; inset: 0; border-radius: inherit; }
+.c > [class^="a-"] { position: absolute; display: block; }
+.a-nav { left: 4%; top: 4%; width: 92%; height: 8%; border-radius: 9em; }
+.a-cart { left: 83%; top: 4.8%; width: 13%; height: 6.4%; border-radius: 9em; background: #1f2025; }
+.a-h { left: 4%; top: 25%; width: 40%; height: 22%; border-radius: 1em; }
+.a-p { left: 4%; top: 50%; width: 32%; height: 8%; border-radius: 1em; }
+.a-btn { left: 4%; top: 61.5%; width: 16%; height: 8%; border-radius: 9em; background: #1f2025; }
+.a-vis { left: 50%; top: 16%; width: 46%; height: 55%; border-radius: 2em; }
+.a-c1, .a-c2, .a-c3 { top: 76%; width: 29.4%; height: 18%; border-radius: 1.6em; }
+.a-c1 { left: 4%; } .a-c2 { left: 35.3%; } .a-c3 { left: 66.6%; }
+.struct { background: repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 5.4%, transparent 5.4% 7.75%) 4% 0 / 92% 100% no-repeat #415eee; }
+.struct > b { border: 3px dashed rgba(255,255,255,.85); background: none !important; }
+.color { background: linear-gradient(180deg, #fff3ea, #fff 75%); }
+.color .a-vis { background: linear-gradient(160deg, #ffc9b3, #ffe9dd 55%, #e3d6ff); }
+.color .a-c1 { background: linear-gradient(160deg, #ffe3d6, #f6eefc); } .color .a-c2 { background: linear-gradient(160deg, #d9e6ff, #f1f0ff); } .color .a-c3 { background: linear-gradient(160deg, #eae2ff, #ffeee6); }
+.orb { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0%, #ffd9cb 20%, #ffa48a 46%, #b9a6ff 78%, #8c78f2 100%); }
+.orb.froid { background: radial-gradient(circle at 32% 28%, #fff 0%, #dbe8ff 22%, #8fa6ff 50%, #415eee 82%, #2c41b8 100%); }
+.image .a-vis .orb { width: 23em; height: 23em; top: 42%; } .image .a-c1 .orb, .image .a-c2 .orb, .image .a-c3 .orb { width: 7.6em; height: 7.6em; }
+.flacon { position: absolute; left: 50%; bottom: 4em; width: 9.4em; height: 13.3em; margin-left: -4.7em; border-radius: 2em 2em 2.6em 2.6em; background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,255,255,.34) 60%, rgba(255,255,255,.56)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), inset 0 -2.4em 2.8em rgba(255,164,138,.35), 0 2.4em 3.8em -1.4em rgba(31,32,37,.34); }
+.flacon i { position: absolute; left: 50%; top: -3.2em; width: 4.5em; height: 3.4em; margin-left: -2.25em; border-radius: .7em .7em .3em .3em; background: linear-gradient(90deg, #15161a, #44464f 45%, #1f2025); }
+.flacon em { position: absolute; left: 0; right: 0; bottom: 2.4em; text-align: center; font: 600 1.25em Inter; letter-spacing: .2em; color: rgba(31,32,37,.62); }
+.texte > * { position: absolute; white-space: nowrap; }
+.t-brand { left: 4%; top: 5.5%; font: italic 400 2.5em/1 Georgia, "Times New Roman", serif; }
+.t-links { right: 21%; top: 6.6%; display: flex; gap: 2em; font-size: 1.35em; line-height: 1; opacity: .75; } .t-links i { font-style: normal; }
+.t-cart { left: 83%; top: 4.8%; width: 13%; height: 6.4%; } .t-btn { left: 4%; top: 61.5%; width: 16%; height: 8%; }
+.t-cart, .t-btn { display: grid; place-items: center; font-size: 1.35em; line-height: 1; color: #fff; }
+.texte small { left: 4%; top: 19%; font-size: 1.15em; font-weight: 500; letter-spacing: .1em; }
+.t-h { left: 4%; top: 24.5%; font-size: 7.2em; line-height: .94; letter-spacing: -.045em; font-weight: 600; }
+.texte p { left: 4%; top: 50.5%; width: 23em; white-space: normal; font-size: 1.45em; line-height: 1.4; opacity: .75; }
+.mouv svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#b-mots { position: absolute; left: 110px; top: 96px; height: 200px; width: 1100px; overflow: hidden; font-size: 156px; line-height: 190px; letter-spacing: -.045em; color: #fff; }
+#b-mots span { position: absolute; left: 0; top: 0; }
+
+/* C : le vrai site */
+#c-page { position: absolute; left: 960px; top: 540px; transform-origin: 0 0; }
+#c-page img { position: absolute; left: 0; width: 1440px; display: block; }
+#c-bord { position: absolute; left: 0; top: 0; width: 1440px; box-shadow: 0 0 120px rgba(40,60,140,.35); background: #fff; }
+
+/* D : les services */
+.d { position: absolute; inset: 0; }
+.d h2 { position: absolute; left: 110px; bottom: 84px; font-size: 156px; line-height: 190px; font-weight: 600; letter-spacing: -.045em; overflow: hidden; height: 200px; white-space: nowrap; }
+.d h2 span { display: block; }
+#d2 pre { position: absolute; left: 300px; top: 104px; font: 400 80px/120px "DejaVu Sans Mono", monospace; color: #ebf0f8; }
+#d4 .prod { position: absolute; left: 930px; top: 90px; width: 470px; height: 620px; border-radius: 44px; background: #fff; box-shadow: 0 60px 90px -50px rgba(120,60,40,.5); }
+#d4 .vit { position: absolute; left: 24px; top: 24px; right: 24px; height: 380px; border-radius: 30px; background: linear-gradient(160deg, #ffd9c9, #ece2ff); }
+#d4 .nom { position: absolute; left: 34px; top: 428px; right: 34px; display: flex; justify-content: space-between; font-size: 30px; } #d4 .nom i { font-style: normal; font-weight: 400; color: #5f6268; }
+#d4 .aj { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 92px; border-radius: 99px; background: #1f2025; color: #ebf0f8; display: grid; place-items: center; font-size: 30px; font-weight: 500; }
+#d4 .pan { position: absolute; left: 1590px; top: 150px; width: 170px; height: 170px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 30px 50px -24px rgba(120,60,40,.45); } #d4 .pan svg { width: 76px; height: 76px; }
+#d4 .nb { position: absolute; left: 1700px; top: 130px; width: 78px; height: 78px; border-radius: 50%; background: #415eee; color: #fff; overflow: hidden; font-size: 40px; line-height: 78px; text-align: center; } #d4 .nb i { position: absolute; left: 0; right: 0; font-style: normal; }
+#d5 .bar { position: absolute; left: 430px; top: 120px; width: 1180px; height: 150px; border-radius: 99px; background: #fff; box-shadow: 0 50px 80px -40px rgba(10,20,90,.6); }
+#d5 .bar span { position: absolute; left: 160px; top: 0; line-height: 150px; font-size: 62px; font-weight: 500; letter-spacing: -.02em; color: #222326; white-space: pre; }
+#d5 .res { position: absolute; left: 470px; width: 1100px; height: 116px; border-radius: 30px; background: rgba(255,255,255,.16); }
+#d5 .res::before { content: ""; position: absolute; left: 40px; top: 30px; width: 34%; height: 20px; border-radius: 9px; background: rgba(255,255,255,.4); } #d5 .res::after { content: ""; position: absolute; left: 40px; top: 66px; width: 62%; height: 16px; border-radius: 9px; background: rgba(255,255,255,.24); }
+#d5 .moi { background: #fff; color: #222326; } #d5 .moi::before, #d5 .moi::after { display: none; }
+#d5 .moi b { position: absolute; left: 40px; top: 18px; font-size: 38px; letter-spacing: -.02em; } #d5 .moi i { position: absolute; left: 40px; top: 68px; font-style: normal; font-weight: 400; font-size: 24px; color: #5f6268; }
+
+/* E : français, anglais */
+#e-txt { position: absolute; left: 0; right: 0; top: 130px; text-align: center; font-size: 168px; line-height: 184px; letter-spacing: -.045em; perspective: 1400px; }
+#e-txt .lg { position: absolute; left: 0; right: 0; } #e-txt span { display: inline-block; white-space: pre; transform-origin: 50% 60%; }
+#e-tog { position: absolute; left: 640px; top: 620px; width: 640px; height: 320px; border-radius: 160px; overflow: hidden; }
+#e-tog b { position: absolute; top: 0; line-height: 320px; width: 320px; text-align: center; font-size: 104px; letter-spacing: -.03em; color: rgba(255,255,255,.92); }
+
+/* F : KOFA */
+#f-plan { position: absolute; left: 50%; top: 50%; width: 1880px; height: 560px; margin: -280px 0 0 -940px; font-size: 620px; line-height: 560px; display: flex; justify-content: space-between; }
+#g { text-align: center; }
+#g .mk { position: absolute; left: 538px; top: 330px; width: 200px; height: 200px; background: #1f2025; }
+#g .kf { position: absolute; left: 784px; padding-right: 24px; top: 300px; height: 260px; line-height: 260px; font-size: 236px; letter-spacing: -.035em; overflow: hidden; } #g .kf i { display: inline-block; font-style: normal; }
+#g .sl { position: absolute; left: 0; right: 0; top: 596px; height: 84px; line-height: 80px; font-size: 60px; letter-spacing: -.03em; overflow: hidden; } #g .sl span, #g .sl2 span { display: inline-block; }
+#g .ml { position: absolute; left: 50%; top: 760px; height: 104px; padding: 0 52px; border-radius: 99px; background: #1f2025; color: #ebf0f8; line-height: 102px; font-size: 42px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+#g .ps { position: absolute; left: 0; right: 0; top: 892px; font-size: 32px; font-weight: 500; color: #5f6268; }
+
+/* la boule, le curseur */
+#balle { position: absolute; left: -200px; top: -200px; width: 400px; height: 400px; }
+#balle > i { position: absolute; inset: 0; border-radius: 50%; }
+#balle .plat { background: #fff; }
+#balle .blanc { background: radial-gradient(circle at 34% 28%, #fff 0%, #f4f7fd 38%, #cbd6ee 72%, #93a4d6 100%); }
+#balle .corail { background: radial-gradient(circle at 32% 28%, #fff 0%, #ffd9cb 18%, #ffa48a 46%, #b9a6ff 80%, #8c78f2 100%); }
+#ombreb { position: absolute; left: -300px; top: -60px; width: 600px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(24,28,58,.5), rgba(24,28,58,0)); }
+#cur { position: absolute; left: 0; top: 0; width: 96px; height: 96px; filter: drop-shadow(0 10px 12px rgba(31,32,37,.3)); }
