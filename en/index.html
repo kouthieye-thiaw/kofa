@@ -18,7 +18,7 @@
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <script>document.documentElement.classList.add('js')</script>
-<noscript><style>.br-screen video { background: url(../img/esteval/film-en.webp) 0 0 / cover } .ph-page video { background: url(../img/esteval/film-en-tel.webp) 0 0 / cover } .film-video { background: url(../img/film.jpg) 0 0 / cover }</style></noscript>
+<noscript><style>.film-video { background: url(../img/film.jpg) 0 0 / cover }</style></noscript>
 </head>
 <body>
 
@@ -51,7 +51,6 @@
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <span class="nav-hover" aria-hidden="true"></span>
-      <a href="#realisation">Work</a>
       <a href="#services">Services</a>
       <a href="#methode">Process</a>
       <a href="#contact">Contact</a>
@@ -65,7 +64,6 @@
   </div>
   <div class="sheet" id="sheet" inert>
     <nav aria-label="Mobile navigation">
-      <a href="#realisation">Work</a>
       <a href="#services">Services</a>
       <a href="#methode">Process</a>
       <a href="#contact">Contact</a>
@@ -77,11 +75,11 @@
 <main id="top">
 
   <!-- ============ HERO ============ -->
-  <section class="hero" data-jus="bissap">
+  <section class="hero">
     <div class="hero-field">
       <div class="hero-blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
       <div class="hero-copy">
-        <a class="hero-badge" href="#realisation"><span class="live-dot"></span>New partner: Esteval<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="hero-badge"><span class="live-dot"></span>Open to new projects</p>
         <h1 class="hero-title"><span class="hl"><span>Websites <span class="title-pill" aria-hidden="true"><i></i></span></span></span> <span class="hl"><span>with real depth.</span></span></h1>
         <p class="hero-sub">KOFA designs modern, animated websites, in French and in English, and the branding to match. From first sketch to launch.</p>
         <div class="hero-ctas">
@@ -89,63 +87,85 @@
             <span class="btn-label" data-text="Start a project"><span>Start a project</span></span>
             <span class="btn-ic"><svg><use href="#i-arrow"/></svg></span>
           </a>
-          <a class="btn btn-ghost magnetic" href="#realisation"><span class="btn-label" data-text="Discover Esteval"><span>Discover Esteval</span></span></a>
+          <a class="btn btn-ghost magnetic" href="#services"><span class="btn-label" data-text="See the services"><span>See the services</span></span></a>
         </div>
+        <ul class="hero-facts"><li>Bespoke design</li><li>Sites in French and English</li><li>First mockup, no commitment</li></ul>
       </div>
 
       <div class="hero-stage-wrap" aria-hidden="true">
         <div class="hero-stage"><div class="hero-tilt">
-          <!-- Le site Esteval ; la bouteille est un calque à part, posé devant l'écran -->
+          <!-- Browser -->
           <div class="layer l-browser"><div class="depth" data-depth="8">
             <div class="browser">
-              <div class="br-bar"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-url"><svg><use href="#i-lock"/></svg>Esteval</span><span class="br-act"></span></div>
-              <div class="br-screen jus-pile"><img class="is-on" src="../img/esteval/accueil-en-bissap.webp" width="1200" height="695" alt=""><img data-src="../img/esteval/accueil-en-mangue.webp" width="1200" height="695" alt=""><img data-src="../img/esteval/accueil-en-tamarin.webp" width="1200" height="695" alt=""><img data-src="../img/esteval/accueil-en-ditakh.webp" width="1200" height="695" alt=""></div>
+              <div class="br-bar"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-url"><svg><use href="#i-lock"/></svg>your-site.com</span><span class="br-act"></span></div>
+              <div class="br-screen aur">
+                <div class="aur-nav"><b>Your brand</b><span>Collections</span><span>Our house</span><span>Journal</span><em>Basket · 2</em></div>
+                <div class="aur-hero">
+                  <div class="aur-copy">
+                    <small>New collection — Summer</small>
+                    <strong>Natural<br>light.</strong>
+                    <p>Fragrances composed by hand, inspired by summer mornings.</p>
+                    <span class="aur-btns"><i>Discover</i><u>Our story</u></span>
+                  </div>
+                  <div class="aur-visual"><span class="orb"></span><span class="bottle"><i></i><em>No.7</em></span><span class="aur-tag">No. 7 — Solar amber</span></div>
+                </div>
+                <div class="aur-row"><span></span><span></span><span></span></div>
+                <div class="mp mp-1"><svg><use href="#i-cursor"/></svg><span>Design</span></div>
+                <div class="mp mp-2"><svg><use href="#i-cursor"/></svg><span>Dev</span></div>
+              </div>
             </div>
           </div></div>
 
-          <!-- Téléphone -->
+          <!-- Phone -->
           <div class="layer l-phone"><div class="depth" data-depth="22">
             <div class="phone">
               <div class="ph-screen">
                 <span class="ph-island"></span>
                 <div class="ph-status"><b>9:41</b><span class="ph-icons"><i></i><i></i><i></i></span></div>
-                <div class="ph-page jus-pile"><img class="is-on" loading="lazy" src="../img/esteval/tel-en-bissap.webp" width="390" height="812" alt=""><img data-src="../img/esteval/tel-en-mangue.webp" width="390" height="812" alt=""><img data-src="../img/esteval/tel-en-tamarin.webp" width="390" height="812" alt=""><img data-src="../img/esteval/tel-en-ditakh.webp" width="390" height="812" alt=""></div>
+                <div class="ph-nav"><b>Your brand</b><span class="ph-burger"><i></i><i></i></span></div>
+                <div class="ph-visual"><span class="orb"></span><span class="bottle"><i></i></span></div>
+                <strong class="ph-title">Natural light.</strong>
+                <span class="ph-text"></span><span class="ph-text short"></span>
+                <span class="ph-btn">Discover</span>
+                <div class="ph-tabs"><i class="on"></i><i></i><i></i><i></i></div>
               </div>
             </div>
           </div></div>
 
-          <!-- Bouteille -->
-          <div class="layer l-bottle"><div class="depth" data-depth="40"><div class="jus-bottle jus-pile"><img class="is-on" src="../img/esteval/jus-bissap.webp" width="600" height="1000" alt=""><img data-src="../img/esteval/jus-mangue.webp" width="600" height="1000" alt=""><img data-src="../img/esteval/jus-tamarin.webp" width="600" height="1000" alt=""><img data-src="../img/esteval/jus-ditakh.webp" width="600" height="1000" alt=""></div></div></div>
-
-          <!-- Catalogue -->
+          <!-- Score chip -->
           <div class="layer l-score"><div class="depth" data-depth="34">
-            <div class="chip chip-cat">
-              <b class="cat-n">35 products</b>
-              <ul>
-                <li style="--c:#e51e21;--n:9"><span>Juices</span><i></i></li>
-                <li style="--c:#c40d2e;--n:5"><span>Syrups</span><i></i></li>
-                <li style="--c:#f59c00;--n:7"><span>Jams</span><i></i></li>
-                <li style="--c:#8a5a2b;--n:6"><span>Cereals</span><i></i></li>
-                <li style="--c:#588026;--n:8"><span>Plants</span><i></i></li>
-              </ul>
+            <div class="chip chip-score">
+              <div class="chip-head"><span>Quality targets</span></div>
+              <div class="score-body">
+                <svg class="rings" viewBox="0 0 100 100">
+                  <circle class="trk" cx="50" cy="50" r="43"/><circle class="rg rg-g" cx="50" cy="50" r="43" pathLength="100"/>
+                  <circle class="trk" cx="50" cy="50" r="31"/><circle class="rg rg-b" cx="50" cy="50" r="31" pathLength="100"/>
+                  <circle class="trk" cx="50" cy="50" r="19"/><circle class="rg rg-l" cx="50" cy="50" r="19" pathLength="100"/>
+                </svg>
+                <ul class="score-legend">
+                  <li><i class="g"></i>Performance<b>100</b></li>
+                  <li><i class="b"></i>Accessibility<b>98</b></li>
+                  <li><i class="l"></i>SEO<b>100</b></li>
+                </ul>
+              </div>
             </div>
           </div></div>
 
-          <!-- Langues -->
+          <!-- Conversion chip -->
           <div class="layer l-conv"><div class="depth" data-depth="30">
             <div class="chip chip-conv">
               <span class="chip-k">Site languages</span>
-              <div class="lg-row"><b>FR</b><span>Festival des Saveurs</span></div>
-              <div class="lg-row"><b>EN</b><span>Festival of Flavours</span></div>
+              <div class="lg-row"><b>FR</b><span>Lumière naturelle.</span></div>
+              <div class="lg-row"><b>EN</b><span>Natural light.</span></div>
             </div>
           </div></div>
 
-          <!-- Palette du jus affiché -->
+          <!-- Palette chip -->
           <div class="layer l-palette"><div class="depth" data-depth="16">
             <div class="chip chip-palette">
-              <span class="chip-k">Juice colours</span>
-              <div class="swatches"><i style="--c:var(--j-encre)"></i><i style="--c:var(--j-vif)"></i><i style="--c:var(--j-jus)"></i><i style="--c:var(--j-clair)"></i></div>
-              <div class="type-row"><b>Aa</b><span>Fredoka<em>Esteval headings</em></span></div>
+              <span class="chip-k">Design system</span>
+              <div class="swatches"><i style="--c:#1f2025"></i><i style="--c:#415eee"></i><i style="--c:#b9a6ff"></i><i style="--c:#ffab94"></i><i style="--c:#ebf0f8"></i></div>
+              <div class="type-row"><b>Aa</b><span>Inter Display<em>600 · −3&nbsp;%</em></span></div>
             </div>
           </div></div>
         </div></div>
@@ -153,77 +173,21 @@
     </div>
   </section>
 
+  <!-- ============ ILS NOUS FONT CONFIANCE ============
+       Un client = un <li>. Le script répète la liste pour remplir la bande.
+       Esteval : adresse provisoire, à remplacer ici quand le site sera hébergé, puis lancer node outils/traduire.mjs -->
+  <section class="trust" aria-labelledby="trust-title">
+    <h2 id="trust-title">They trust us</h2>
+    <div class="trust-band"><div class="trust-track">
+      <ul class="trust-list">
+        <li><a href="https://esteval-preview.esteval-site.workers.dev/" target="_blank" rel="noopener"><img src="../img/partenaires/esteval.svg" width="605" height="351" alt="Esteval"></a></li>
+      </ul>
+    </div></div>
+  </section>
+
   <!-- ============ STATEMENT ============ -->
   <section class="statement">
     <h2 class="statement-text" data-fill>KOFA turns ambitious <span class="pill-img pi-1 nosplit" aria-hidden="true"><i></i></span> brands into digital experiences <span class="pill-img pi-2 nosplit" aria-hidden="true"><i></i></span> people&nbsp;remember.</h2>
-  </section>
-
-  <!-- ============ RÉALISATION : ESTEVAL ============
-       Adresse provisoire du site. Le jour où il a son domaine, remplacer partout
-       https://esteval-preview.esteval-site.workers.dev (ici et dans outils/en.json), puis relancer outils/traduire.mjs. -->
-  <section class="client" id="realisation" aria-labelledby="client-titre">
-    <div class="cl-field">
-      <header class="cl-head">
-        <div class="cl-titre">
-          <span class="eyebrow eyebrow-dark" data-reveal>Partner</span>
-          <h2 id="client-titre" data-split>Esteval,<br>fruit in full depth.</h2>
-        </div>
-        <div class="cl-side" data-reveal>
-          <img class="cl-logo" src="../img/esteval/logo-inverse.svg" width="190" height="110" loading="lazy" alt="Esteval logo">
-          <p>Juices, syrups, jams and cereals from Senegal. KOFA designed and built the whole site, from the 3D bottles to the basket.</p>
-          <a class="btn btn-fruit magnetic" href="https://esteval-preview.esteval-site.workers.dev/en" target="_blank" rel="noopener">
-            <span class="btn-label" data-text="Visit the Esteval site"><span>Visit the Esteval site</span></span>
-            <span class="btn-ic"><svg><use href="#i-arrow"/></svg></span>
-          </a>
-        </div>
-      </header>
-
-      <div class="cl-stage">
-        <div class="browser cl-pc">
-          <div class="br-bar"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-url"><svg><use href="#i-lock"/></svg>Esteval</span><span class="br-act"></span></div>
-          <div class="br-screen"><video controls muted loop playsinline preload="none" data-poster="../img/esteval/film-en.webp" width="1440" height="834" aria-label="The Esteval site on a computer, 21 seconds without sound: the seven juices spin and change colour, followed by the syrups, jams, cereals and plants.">
-            <source src="../video/esteval-en.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="../video/esteval-en.mp4" type="video/mp4">
-          </video></div>
-        </div>
-        <div class="phone cl-tel">
-          <div class="ph-screen">
-            <span class="ph-island"></span>
-            <div class="ph-status" aria-hidden="true"><b>9:41</b><span class="ph-icons"><i></i><i></i><i></i></span></div>
-            <div class="ph-page"><video muted loop playsinline preload="none" data-poster="../img/esteval/film-en-tel.webp" width="500" height="1042" aria-label="The same journey on a phone.">
-              <source src="../video/esteval-en-tel.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
-              <source src="../video/esteval-en-tel.mp4" type="video/mp4">
-            </video></div>
-          </div>
-        </div>
-        <button class="cl-play" type="button"><svg class="ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span>Play the film</span></button>
-      </div>
-
-      <ul class="cl-cards">
-      <li><a class="cl-card cc-1" href="https://esteval-preview.esteval-site.workers.dev/en" target="_blank" rel="noopener">
-        <h3>Seven juices in 3D</h3>
-        <p>The bottle spins and changes juice as you scroll.</p>
-        <span class="cl-shot"><img src="../img/esteval/carte-jus-en.webp" width="840" height="486" loading="lazy" decoding="async" alt=""></span>
-      </a></li>
-      <li><a class="cl-card cc-2" href="https://esteval-preview.esteval-site.workers.dev/en/products" target="_blank" rel="noopener">
-        <h3>35 products</h3>
-        <p>Five aisles, and a sheet for every product.</p>
-        <span class="cl-shot"><img src="../img/esteval/carte-produits-en.webp" width="840" height="486" loading="lazy" decoding="async" alt=""></span>
-      </a></li>
-      <li><a class="cl-card cc-3" href="https://esteval-preview.esteval-site.workers.dev/en/cart" target="_blank" rel="noopener">
-        <h3>The basket</h3>
-        <p>Orders go out by WhatsApp or by email.</p>
-        <span class="cl-shot"><img src="../img/esteval/carte-panier-en.webp" width="840" height="486" loading="lazy" decoding="async" alt=""></span>
-      </a></li>
-      <li><a class="cl-card cc-4" href="https://esteval-preview.esteval-site.workers.dev/" target="_blank" rel="noopener">
-        <h3>Two languages</h3>
-        <p>Every page exists in French and in English.</p>
-        <span class="cl-shot"><img src="../img/esteval/carte-langue-en.webp" width="840" height="486" loading="lazy" decoding="async" alt=""></span>
-      </a></li>
-      </ul>
-      <p class="cl-note">Esteval is a brand of COSENA SA, in Grand Mbao, Senegal.</p>
-    </div>
-    <div class="cl-coulure" aria-hidden="true"></div>
   </section>
 
   <!-- ============ FILM ============ -->
@@ -266,9 +230,9 @@
         <div class="rl-page">
           <div class="rl-layer rl-struct" style="--i:0"><b class="a-nav"></b><b class="a-h"></b><b class="a-p"></b><b class="a-btn"></b><b class="a-vis"></b><b class="a-c1"></b><b class="a-c2"></b><b class="a-c3"></b><em>Structure</em></div>
           <div class="rl-layer rl-color" style="--i:1"><b class="a-cart"></b><b class="a-btn"></b><b class="a-vis"></b><b class="a-c1"></b><b class="a-c2"></b><b class="a-c3"></b><em>Colour</em></div>
-          <div class="rl-layer rl-image" style="--i:2"><img class="a-logo" src="../img/esteval/logo-couleur.svg" width="605" height="351" loading="lazy" alt=""><span class="a-vis"><img src="../img/esteval/jus-bissap.webp" width="600" height="1000" loading="lazy" alt=""></span><span class="a-c1"><img src="../img/esteval/jus-bissap.webp" width="600" height="1000" loading="lazy" alt=""></span><span class="a-c2"><img src="../img/esteval/jus-mangue.webp" width="600" height="1000" loading="lazy" alt=""></span><span class="a-c3"><img src="../img/esteval/jus-ditakh.webp" width="600" height="1000" loading="lazy" alt=""></span><em>Image</em></div>
-          <div class="rl-layer rl-text" style="--i:3"><span class="t-links"><i>Products</i><i>Our story</i><i>Export</i></span><span class="t-cart">Become a distributor</span><small>Juices, syrups, jams and cereals from Senegal</small><strong class="t-h">BISSAP</strong><p>Bissap (hibiscus) juice, in 25 cl and 1 L, also unsweetened</p><span class="t-btn">See the range</span><em>Copy</em></div>
-          <div class="rl-layer rl-move" style="--i:4"><svg viewBox="0 0 1000 640"><rect class="o3" x="610" y="70" width="300" height="388" rx="20"/><ellipse class="o1" cx="760" cy="404" rx="205" ry="62" pathLength="100"/><path id="rl-fly" class="o2" d="M120 420C230 600 470 590 560 400S740 20 895 51" pathLength="100"/><path class="key" d="M120 406l14 14-14 14-14-14zM560 386l14 14-14 14-14-14zM895 37l14 14-14 14-14-14z"/><circle class="ball" r="15"><animateMotion dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.65 0 0.35 1" keyPoints="0;1"><mpath href="#rl-fly"/></animateMotion></circle></svg><span class="m-ring"></span><span class="mp m-cur"><svg><use href="#i-cursor"/></svg><span>Click</span></span><em>Motion</em></div>
+          <div class="rl-layer rl-image" style="--i:2"><span class="a-vis"><span class="orb"></span><span class="bottle"><i></i><em>No.7</em></span></span><span class="a-c1"><span class="orb"></span></span><span class="a-c2"><span class="orb cool"></span></span><span class="a-c3"><span class="orb"></span></span><em>Image</em></div>
+          <div class="rl-layer rl-text" style="--i:3"><strong class="t-brand">Your brand</strong><span class="t-links"><i>Collections</i><i>Our house</i><i>Journal</i></span><span class="t-cart">Basket · 2</span><small>New collection — Summer</small><strong class="t-h">Natural<br>light.</strong><p>Fragrances composed by hand, inspired by summer mornings.</p><span class="t-btn">Discover</span><em>Copy</em></div>
+          <div class="rl-layer rl-move" style="--i:4"><svg viewBox="0 0 1000 640"><rect class="o3" x="500" y="102" width="460" height="352" rx="20"/><ellipse class="o1" cx="730" cy="250" rx="185" ry="78" pathLength="100"/><path id="rl-fly" class="o2" d="M120 420C260 610 470 560 560 380S770 30 895 51" pathLength="100"/><path class="key" d="M120 406l14 14-14 14-14-14zM560 366l14 14-14 14-14-14zM895 37l14 14-14 14-14-14z"/><circle class="ball" r="15"><animateMotion dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.65 0 0.35 1" keyPoints="0;1"><mpath href="#rl-fly"/></animateMotion></circle></svg><span class="m-ring"></span><span class="mp m-cur"><svg><use href="#i-cursor"/></svg><span>Click</span></span><em>Motion</em></div>
         </div>
       </div>
     </div></div>
@@ -375,8 +339,8 @@
         </div>
         <div class="viz viz-shop" aria-hidden="true">
           <div class="shop-card">
-            <div class="shop-img"><img src="../img/esteval/jus-bissap.webp" width="600" height="1000" loading="lazy" alt=""></div>
-            <div class="shop-info"><b>Bissap juice</b><span>25 cl</span></div>
+            <div class="shop-img"><span class="orb"></span><span class="shop-badge">New</span></div>
+            <div class="shop-info"><b>Light Serum</b><span>€64.00</span></div>
             <span class="shop-add">Add to basket</span>
           </div>
           <div class="shop-cart"><svg><use href="#i-bag"/></svg><i class="shop-count"><span>2</span><span>3</span></i></div>
@@ -461,10 +425,10 @@
         <div class="step-viz sv-dev" aria-hidden="true">
           <div class="term">
             <div class="code-bar"><i></i><i></i><i></i><span>Terminal</span></div>
-            <p><em>$</em> kofa build esteval</p>
-            <p class="ok"><svg><use href="#i-check"/></svg>18 pages in two languages</p>
-            <p class="ok"><svg><use href="#i-check"/></svg>35 product sheets</p>
-            <p class="ok"><svg><use href="#i-check"/></svg>Tests passed</p>
+            <p><em>$</em> kofa build --prod</p>
+            <p class="ok"><svg><use href="#i-check"/></svg>Compiled in 0.8&nbsp;s</p>
+            <p class="ok"><svg><use href="#i-check"/></svg>48 pages generated</p>
+            <p class="ok"><svg><use href="#i-check"/></svg>Performance score: 100</p>
             <div class="term-bar"><span></span></div>
           </div>
         </div>
@@ -557,11 +521,7 @@
     <div class="footer-cols">
       <div class="fcol">
         <h4>Navigation</h4>
-        <a href="#realisation">Work</a><a href="#services">Services</a><a href="#methode">Process</a><a href="#contact">Contact</a>
-      </div>
-      <div class="fcol">
-        <h4>Partner</h4>
-        <a href="https://esteval-preview.esteval-site.workers.dev/en" target="_blank" rel="noopener">Esteval</a>
+        <a href="#services">Services</a><a href="#methode">Process</a><a href="#contact">Contact</a>
       </div>
       <div class="fcol">
         <h4>Contact</h4>

@@ -22,12 +22,12 @@
     open: 'Open menu', close: 'Close menu', name: 'Please enter your name.',
     todo: 'to be defined', hello: 'Hello,', iam: 'My name is', need: 'I need', lang: 'Site language',
     bye: 'Best regards,', subject: 'Website project',
-    play: 'Play', pause: 'Pause', again: 'Replay', sound: 'Watch with sound', mute: 'Mute', unmute: 'Unmute', of: 'of', watch: 'Play the film', stop: 'Pause the film',
+    play: 'Play', pause: 'Pause', again: 'Replay', sound: 'Watch with sound', mute: 'Mute', unmute: 'Unmute', of: 'of',
   } : {
     open: 'Ouvrir le menu', close: 'Fermer le menu', name: 'Merci d’indiquer votre nom.',
     todo: 'à préciser', hello: 'Bonjour,', iam: 'Je m’appelle', need: 'Besoin', lang: 'Langue du site',
     bye: 'Bien cordialement,', subject: 'Projet de site web',
-    play: 'Lecture', pause: 'Pause', again: 'Revoir', sound: 'Voir avec le son', mute: 'Couper le son', unmute: 'Remettre le son', of: 'sur', watch: 'Lire le film', stop: 'Mettre en pause',
+    play: 'Lecture', pause: 'Pause', again: 'Revoir', sound: 'Voir avec le son', mute: 'Couper le son', unmute: 'Remettre le son', of: 'sur',
   };
 
   // changement de langue : on revient au même endroit de la page
@@ -178,7 +178,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Hero: l'entrée est en CSS, le script n'allume que les points du catalogue ---------- */
+  /* ---------- Hero: l'entrée est en CSS, le script n'allume que les jauges ---------- */
   const hero = $('.hero');
   const heroField = $('.hero-field');
   hero.classList.add('is-live');
@@ -189,40 +189,11 @@
       .fromTo('.hero-stage', { rotateX: 24, scale: 1, y: 0 }, { rotateX: 0, scale: 1.05, y: -20, ease: 'none' }, 0)
       .to('.hero-copy', { y: -90, ease: 'none' }, 0)
       .to('.hero-copy', { opacity: 0, ease: 'none', duration: 0.3 }, 0.2)
-      .fromTo('.jus-bottle', { rotateX: -20 }, { rotateX: 0, ease: 'none' }, 0)
       .to('.l-phone', { y: -90, ease: 'none' }, 0)
-      .to('.l-bottle', { y: -110, ease: 'none' }, 0)
       .to('.l-score', { y: -150, ease: 'none' }, 0)
       .to('.l-conv', { y: -70, ease: 'none' }, 0)
       .to('.l-palette', { y: -120, ease: 'none' }, 0)
       .to('.hero-blobs', { y: 140, ease: 'none' }, 0);
-  }
-
-  /* ---------- Hero: le site Esteval change de jus ; l'écran, le téléphone, la bouteille et la palette suivent ---------- */
-  if (motion) {
-    const piles = $$('.jus-pile', hero);
-    const jus = ['bissap', 'mangue', 'tamarin', 'ditakh'];   // même ordre que les images de chaque pile
-    let at = 0;
-    let seen = true;
-    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe($('.hero-stage'));
-    const next = async () => {
-      if (!seen || document.hidden) return;
-      const to = (at + 1) % jus.length;
-      const shown = piles.filter(p => p.offsetWidth);        // le téléphone est masqué sur petit écran
-      const imgs = shown.map(p => p.children[to]);
-      imgs.forEach(img => { if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } });
-      try { await Promise.all(imgs.map(img => img.decode())); } catch (err) { return; }   // réseau lent : on réessaie au tour suivant
-      shown.forEach((p, i) => {
-        [...p.children].forEach((img, k) => {
-          img.classList.toggle('is-old', k === at);
-          if (k !== to) img.classList.remove('is-on', 'is-in');
-        });
-        imgs[i].classList.add('is-on', 'is-in');
-      });
-      at = to;
-      hero.dataset.jus = jus[at];
-    };
-    window.addEventListener('load', () => setInterval(next, 3800));
   }
 
   if (finePointer) {
@@ -380,59 +351,31 @@
     });
   }
 
-  /* ---------- Affiches des films : chargées en approchant, pour laisser passer le haut de page d'abord ---------- */
+  /* ---------- Ils nous font confiance : la liste est répétée jusqu'à dépasser l'écran, puis doublée pour défiler sans fin ---------- */
+  const band = $('.trust-band');
+  if (band && !reduce) {
+    const list = $('.trust-list', band);
+    const names = [...list.children];
+    const copy = el => {                                 // les répétitions restent cliquables, mais ni lues ni atteintes au clavier
+      const c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      $$('a', c).forEach(a => { a.tabIndex = -1; });
+      return c;
+    };
+    const wide = Math.max(window.innerWidth, screen.width);
+    for (let i = 0; i < 40 && list.offsetWidth < wide; i++) names.forEach(li => list.append(copy(li)));
+    band.style.setProperty('--dur', `${Math.round(list.offsetWidth / 45)}s`);   // 45 px par seconde, quel que soit l'écran
+    $('.trust-track', band).append(copy(list));
+    band.classList.add('is-moving');
+  }
+
+  /* ---------- Affiche du film : chargée en approchant, pour laisser passer le haut de page d'abord ---------- */
   const posterIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.poster = e.target.dataset.poster;
     posterIO.unobserve(e.target);
   }), { rootMargin: '100% 0px' });
   $$('video[data-poster]').forEach(v => posterIO.observe(v));
-
-  /* ---------- Réalisation : les deux films du site avancent ensemble, seulement quand on les voit ---------- */
-  const client = $('.client');
-  if (client) {
-    const [big, small] = $$('.cl-stage video', client);
-    const btn = $('.cl-play', client);
-    let wanted = !reduce && !(navigator.connection && navigator.connection.saveData);   // faux dès que le visiteur met en pause
-    const play = () => [big, small].forEach(v => v.play().catch(() => { /* refusé : l'affiche et le bouton restent */ }));
-    const pause = () => [big, small].forEach(v => v.pause());
-    const state = () => {
-      client.classList.toggle('is-playing', !big.paused);
-      $('span', btn).textContent = big.paused ? T.watch : T.stop;
-    };
-    big.controls = false;
-    client.classList.add('is-ready');
-    state();
-    ['play', 'pause'].forEach(n => big.addEventListener(n, state));
-    // L'un des deux démarre ou repart en retard (réseau lent) : l'autre revient à lui, dans ce qu'il a déjà chargé.
-    // Chercher en avant dans un film pas encore chargé le bloquait sur sa première image.
-    const lag = () => {                                  // retard du téléphone, en secondes, sans compter le passage de la boucle
-      const d = big.currentTime - small.currentTime;
-      const half = (big.duration || 21) / 2;
-      return d > half ? d - 2 * half : d < -half ? d + 2 * half : d;
-    };
-    [[big, small], [small, big]].forEach(([v, other]) => v.addEventListener('playing', () => {
-      if (Math.abs(lag()) > 0.3) other.currentTime = v.currentTime;
-    }));
-    big.addEventListener('timeupdate', () => {            // petit écart : le téléphone accélère ou ralentit à peine
-      const d = lag();
-      small.playbackRate = Math.abs(d) > 0.06 ? 1 + Math.max(-0.2, Math.min(0.2, d)) : 1;
-    });
-    btn.addEventListener('click', () => { wanted = big.paused; if (wanted) play(); else pause(); });
-    new IntersectionObserver(es => {
-      if (es[es.length - 1].isIntersecting) { if (wanted) play(); } else pause();
-    }, { threshold: 0.2 }).observe($('.cl-stage', client));
-
-    if (motion) {                                        // l'écran se redresse en arrivant, le téléphone le rattrape
-      gsap.timeline({ scrollTrigger: { trigger: '.cl-stage', start: 'top bottom', end: 'top 20%', scrub: true } })
-        .fromTo('.cl-stage', { rotateX: 18, scale: 0.92 }, { rotateX: 0, scale: 1, ease: 'none' }, 0)
-        .fromTo('.cl-tel', { y: 140 }, { y: 0, ease: 'none' }, 0);
-      gsap.from('.cl-cards li', {
-        y: 70, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.07,
-        scrollTrigger: { trigger: '.cl-cards', start: 'top 88%', once: true },
-      });
-    }
-  }
 
   /* ---------- Film : part seul et muet quand on arrive dessus, s'arrête quand on le quitte ---------- */
   const film = $('.film');
