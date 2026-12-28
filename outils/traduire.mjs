@@ -26,6 +26,7 @@ page = page
   .replace('<html lang="fr">', '<html lang="en">')
   .replace('content="fr_FR"', 'content="en_GB"')
   .replace(/(href|src|content|poster)="(css|js|fonts|img|video)\//g, '$1="../$2/')
+  .replace(/url\(img\//g, 'url(../img/')
   .replace('hreflang="fr" href="index.html"', 'hreflang="fr" href="../index.html"')
   .replace('hreflang="en" href="en/index.html"', 'hreflang="en" href="index.html"')
   .replace(/<a class="lang"[^]*?<\/a>/, '<a class="lang" href="../index.html" hreflang="fr" aria-label="Lire cette page en français"><span>FR</span><span class="on">EN</span></a>');
